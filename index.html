@@ -61,7 +61,62 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .bar{height:8px;background:#eee5d2;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}
 .notice{background:#fdf6e7;border:1px solid var(--steppe);border-radius:10px;padding:13px 15px;font-size:14px}
 .kpi{font-size:30px;font-weight:700}
+
+/* ===== REFERENCE V2 (approved visual reference) ===== */
+header.site.over{background:transparent;border-bottom:1px solid rgba(255,255,255,.22);position:absolute;left:0;right:0;top:0}
+header.site.over .logo .word{color:#fff}
+header.site.over nav.main .ni>a{color:#f2efe8}
+header.site.over .langs button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+header.site.over .langs button.on{background:#fff;color:var(--pac)}
+.pillbtn{border:1.5px solid #fff;color:#fff!important;border-radius:24px;padding:7px 18px;font-weight:600}
+header.site:not(.over) .pillbtn{border-color:var(--pac);color:var(--pac)!important}
+.iconbtn{background:none;border:none;cursor:pointer;color:inherit;padding:4px}
+.heroR{position:relative;color:#fff;overflow:hidden;background:#20343a}
+.heroR img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 22%}
+.heroR .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,28,31,.62) 0%,rgba(10,28,31,.28) 46%,rgba(10,28,31,0) 70%),linear-gradient(0deg,rgba(10,28,31,.35),rgba(10,28,31,0) 40%)}
+.heroR .in{position:relative;padding:168px 0 110px}
+.heroR h1{font-size:66px;line-height:1.06;font-weight:600;letter-spacing:-.015em}
+.track{letter-spacing:.34em;font-size:12.5px;font-weight:600;margin-top:26px}
+.gdash{width:46px;height:3px;background:var(--steppe);margin:20px 0}
+.btnT{display:inline-block;padding:13px 26px;border-radius:7px;background:#12555c;color:#fff;font-weight:600;cursor:pointer;border:1.5px solid #12555c}
+.btnO{display:inline-block;padding:13px 26px;border-radius:7px;background:transparent;color:#fff;font-weight:600;cursor:pointer;border:1.5px solid rgba(255,255,255,.85)}
+.strip{background:#faf6ec;border-bottom:1px solid var(--line)}
+.strip .cols{display:grid;grid-template-columns:repeat(5,1fr)}
+.strip .col{padding:24px 22px;display:flex;gap:14px;cursor:pointer}
+.strip .col+.col{border-left:1px solid #e9e1cd}
+.strip .col svg{flex:none;margin-top:2px}
+.strip .col b{font-size:15px;display:block}
+.strip .col span{font-size:13px;color:var(--mut);line-height:1.45;display:block}
+.kc{display:grid;grid-template-columns:31% 69%;background:#faf6ec}
+.kc .panel{background:linear-gradient(160deg,#11454a,#0a2c30);color:#eef3f0;padding:46px 40px}
+.kc .cards{display:grid;grid-template-columns:repeat(4,1fr);padding:26px 26px 30px;gap:20px}
+.kc .kcard img{width:100%;aspect-ratio:4/4.6;object-fit:cover;display:block}
+.kc .kcard h4{font-size:16.5px;margin-top:12px}
+.kc .kcard p{font-size:13px;color:var(--mut)}
+.ed h2{font-size:34px}
+.edlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 34px}
+.editem{border-top:2px solid var(--steppe);padding:16px 0 6px}
+.editem h3{font-size:17px}.editem p{font-size:14px;color:var(--mut);margin-top:5px}
+#sitemapOverlay{position:fixed;inset:0;background:rgba(13,24,27,.97);z-index:200;color:#eee;display:none;overflow:auto}
+#sitemapOverlay.open{display:block}
+#sitemapOverlay a{color:#e9e2cf;font-size:15px}
+@media(max-width:900px){.heroR h1{font-size:40px}.heroR .in{padding:120px 0 70px}.strip .cols{grid-template-columns:1fr 1fr}.strip .col+.col{border-left:none}.kc{grid-template-columns:1fr}.kc .cards{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){nav.main{display:none}nav.main.open{display:flex;flex-direction:column;align-items:flex-start;width:100%}#menuBtn{display:block}.split{grid-template-columns:1fr}h1{font-size:33px}.hero .in{padding:60px 0 52px}section{padding:40px 0}}
+
+@media(max-width:1250px){header.site .langs{display:none}}
+.heroR .track{white-space:normal}
+@media(max-width:900px){.track{letter-spacing:.2em;line-height:2.1;font-size:11.5px}.heroR img.bg{object-position:62% 30%}}
+
+.band{position:relative;color:#fff;overflow:hidden;background:#20343a}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band .in{position:relative;padding:74px 0;background:linear-gradient(90deg,rgba(10,28,31,.66),rgba(10,28,31,.12) 65%)}
+.band h2{font-size:36px}
+
+header.site .in{gap:16px}
+nav.main{gap:0;flex-wrap:nowrap}
+header.site .langs button{padding:3px 7px;font-size:11.5px}
+.pillbtn{font-size:14px;white-space:nowrap}
+.logo .word{font-size:20px}
 </style></head>
 <body>
 <header class="site"><div class="wrap hbar">
@@ -69,6 +124,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
  <button id="menuBtn" onclick="document.querySelector('nav.main').classList.toggle('open')">☰ Menu</button>
  <nav class="main" id="mainNav"></nav>
 </div></header>
+<div id="sitemapOverlay"></div>
 <main id="app"></main>
 <footer id="siteFooter"></footer>
 <script>
@@ -97,15 +153,17 @@ const NAVI=[
  ['Events',[['events','Events'],['summit','Steppe & Pacific Summit']]],
  ['Global Bridges',[['bridges','Global Bridges'],['partnerships','Partnerships'],['sponsorship','Sponsorship']]]];
 function renderNav(){
- $('mainNav').innerHTML=NAVI.map((n,i)=>`<span class="ni"><a>${I18N[LANG].nav[i]}</a><span class="drop">${n[1].map(d=>`<a onclick="go('${d[0]}')">${d[1]}</a>`).join('')}</span></span>`).join('')
- +`<a class="btn gold" style="padding:8px 16px" onclick="go('my')">${I18N[LANG].nav[7]}</a>
- <span class="langs">${['en','ru','kz'].map(l=>`<button class="${LANG===l?'on':''}" onclick="setLang('${l}')">${l.toUpperCase()}</button>`).join('')}</span>`;
+ $('mainNav').innerHTML=NAVI.map((n,i)=>`<span class="ni"><a>${I18N[LANG].nav[i]}${i===1?' <span style="font-size:10px">▾</span>':''}</a><span class="drop">${n[1].map(d=>`<a onclick="go('${d[0]}')">${d[1]}</a>`).join('')}</span></span>`).join('')
+ +`<a class="iconbtn" title="Search (framework)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></a>
+ <a class="pillbtn" onclick="go('my')">${I18N[LANG].nav[7]}</a>
+ <span class="langs">${['en','ru','kz'].map(l=>`<button class="${LANG===l?'on':''}" onclick="setLang('${l}')">${l.toUpperCase()}</button>`).join('')}</span>
+ <a class="iconbtn" title="Full sitemap" onclick="document.getElementById('sitemapOverlay').classList.add('open')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a>`;
+ $('sitemapOverlay').innerHTML=`<div class="wrap" style="padding:38px 22px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="logo"><span class="word" style="color:#fff">STEPIFIC</span></span><a class="iconbtn" style="font-size:26px" onclick="document.getElementById('sitemapOverlay').classList.remove('open')">✕</a></div><div style="margin-top:14px"><span class="langs">${['en','ru','kz'].map(l=>`<button class="${LANG===l?'on':''}" onclick="setLang('${l}')">${l.toUpperCase()}</button>`).join('')}</span></div><div class="gline"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;margin-top:16px">${NAVI.map(n=>`<div><h5 style="color:var(--steppe);letter-spacing:.14em;font-size:12.5px;margin-bottom:10px">${n[0].toUpperCase()}</h5>${n[1].map(d=>`<a onclick="go('${d[0]}');document.getElementById('sitemapOverlay').classList.remove('open')">${d[1]}</a><br>`).join('')}</div>`).join('')}<div><h5 style="color:var(--steppe);letter-spacing:.14em;font-size:12.5px;margin-bottom:10px">CLIENT ROUTES</h5>${Object.entries(JT).map(j=>`<a onclick="startJourney('${j[0]}');document.getElementById('sitemapOverlay').classList.remove('open')">${j[1].t}</a><br>`).join('')}</div></div></div>`;
  $('siteFooter').innerHTML=`<div class="wrap"><div class="fcols">
  <div><h5>STEPIFIC</h5><p>Human Potential for a Changing World.<br>One step. Endless horizons.</p></div>
  ${NAVI.map(n=>`<div><h5>${n[0].toUpperCase()}</h5>${n[1].map(d=>`<a onclick="go('${d[0]}')">${d[1]}</a><br>`).join('')}</div>`).join('')}
  <div><h5>START</h5>${Object.entries(JT).map(j=>`<a onclick="startJourney('${j[0]}')">${j[1].t}</a><br>`).join('')}</div></div>
- <div class="gline"></div><p class="small">© STEPIFIC — staging prototype. Synthetic content; nothing here is a published offer. Photography: licensed stock (see registry).</p></div>`}
-function setLang(l){LANG=l;renderNav();render()}
+ <div class="gline"></div><p class="small">© STEPIFIC — staging. Synthetic content; nothing here is a published offer. Photography: licensed stock (see registry).</p></div>`}
 const $=id=>document.getElementById(id);
 let PAGE='home';
 function go(p){PAGE=p;J=null;render();window.scrollTo(0,0)}
@@ -197,6 +255,7 @@ P['my']=()=>pageShell('My STEPIFIC','One person. One profile. Multiple roles.','
 </script>
 <script>
 /* ================= EIGHT JOURNEYS ================= */
+const ICONS={"person": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#103B3E\" stroke-width=\"1.5\"><circle cx=\"12\" cy=\"8\" r=\"3.6\"/><path d=\"M5 20c1.2-3.6 3.8-5.2 7-5.2s5.8 1.6 7 5.2\"/></svg>", "bldg": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#103B3E\" stroke-width=\"1.5\"><path d=\"M4 21V6l7-3v18M11 21V9l8 3v9M4 21h17M7 8h1M7 12h1M7 16h1M14.5 14h1M14.5 17.5h1\"/></svg>", "cap": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#103B3E\" stroke-width=\"1.5\"><path d=\"M12 5l10 4.5L12 14 2 9.5 12 5z\"/><path d=\"M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9.5V15\"/></svg>", "nodes": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#103B3E\" stroke-width=\"1.5\"><circle cx=\"6\" cy=\"17\" r=\"2.4\"/><circle cx=\"17\" cy=\"6\" r=\"2.4\"/><circle cx=\"19\" cy=\"17\" r=\"2.4\"/><path d=\"M8 15.5l7-7M8.3 17.6h8.3\"/></svg>", "globe": "<svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#103B3E\" stroke-width=\"1.5\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z\"/></svg>"};
 const JT={
 discover:{t:'Discover Myself',need:'You are more than your job title — but what, exactly?',tool:'My Natural Strengths',intro:'A short reflective tool that maps the potentials you lean on most — and the ones quietly waiting.',qs:['When do people seek you out?','What work makes time disappear?','What did you love before it had to pay?'],res:'Your pattern leans toward meaning-making and people — with an under-used builder potential.',prods:[['Human Potential Assessment','$149'],['Career Sprint','$490']]},
 income:{t:'Create New Income',need:'One salary is a single point of failure.',tool:'My Economic Potential',intro:'An honest inventory of skills, assets and hours — and the income shapes they can take.',qs:['Which skill would strangers pay for?','How many hours can you truly give?','What do you already own that earns nothing?'],res:'Three realistic shapes: a paid skill offer, a digital product, and one partnership channel.',prods:[['Career Sprint','$490'],['Business Architecture Sprint','$8,500']]},
@@ -218,27 +277,31 @@ function journeyHTML(){const j=JT[J.k],steps=['Your need','Free tool','Your resu
  if(J.step===3)return phero('Recommended for you','Chosen for this pattern — by people, reviewed by people.','NEXT')+`<div class="wrap"><section class="tight">${bar}<div class="grid g2" style="max-width:720px">${j.prods.map(p=>`<div class="card"><h3>${p[0]}</h3><p style="margin-top:6px"><b>${p[1]}</b></p><p class="small mut" style="margin-top:4px">Details and honest fit-notes live on the Solutions pages.</p></div>`).join('')}</div><p style="margin-top:14px"><a class="btn" onclick="jNext()">Continue in My STEPIFIC →</a></p></section></div>`;
  return phero('Continue your route','One profile — every route stays open.','MY STEPIFIC')+`<div class="wrap"><section class="tight">${bar}<p class="lead">Your result, products and next steps live in My STEPIFIC — and every other route remains one click away.</p><div class="grid g4" style="margin-top:14px">${Object.entries(JT).filter(x=>x[0]!==J.k).map(x=>`<div class="card"><h3 style="font-size:16px">${x[1].t}</h3><p style="margin-top:6px"><a onclick="startJourney('${x[0]}')">Start →</a></p></div>`).join('')}</div><p style="margin-top:16px"><a class="btn gold" onclick="go('my')">Enter My STEPIFIC</a></p></section></div>`}
 /* ================= HOME ================= */
-function homeHTML(){return `
-<div class="hero"><img class="bg" src="img/ocean.jpg" alt="Pacific waves at sunset — photo by Tim Mossholder, Pexels"><div class="shade"></div><div class="wrap in">
-<p class="eyebrow" style="color:#e7cf9f">STEPIFIC</p><h1 style="max-width:640px;margin-top:10px">${I18N[LANG].hero}</h1><div class="gline" style="max-width:340px"></div>
-<p style="font-size:19px;color:#e8eeec;max-width:560px">${I18N[LANG].sub} An international ecosystem for human potential — research, education, technology, business and community for the age of AI.</p>
-<p style="margin-top:22px"><a class="btn gold" onclick="document.getElementById('routes').scrollIntoView()">Start with one step</a> <a class="btn light" onclick="go('philosophy')">Our philosophy</a></p></div></div>
-<section class="tight"><div class="wrap"><p class="lead">STEPIFIC helps people and organisations answer the defining question of the AI era — <b>when machines can do more, what can humans become?</b> — and turn the answer into learning, income, ventures and community.</p></div></section>
-<section class="sand tight"><div class="wrap"><p class="eyebrow">WHO WE SERVE</p><h2>Five doors into one ecosystem</h2><div class="grid g3" style="margin-top:14px">${[['Individuals','Careers, income, identity beyond the job title.','sol-ind'],['Businesses','Architecture, systems and AI that serve people.','sol-biz'],['Corporates & Universities','Human potential at institutional scale.','sol-corp'],['Communities','Cities, chapters and rituals that hold people.','community'],['Global Partners','Bridges between Kazakhstan, the US and the world.','bridges'],['Authors & Thinkers','An editorial house for serious, beautiful work.','knowledge']].map(x=>`<div class="card"><h3>${x[0]}</h3><p class="small mut" style="margin-top:6px">${x[1]}</p><p style="margin-top:8px"><a onclick="go('${x[2]}')">Explore →</a></p></div>`).join('')}</div></div></section>
-<section id="routes"><div class="wrap"><p class="eyebrow">CLIENT ROUTES</p><h2>Start with your life, not our catalogue</h2><div class="grid g4" style="margin-top:14px">${Object.entries(JT).map(j=>`<div class="card"><h3 style="font-size:17px">${j[1].t}</h3><p class="small mut" style="margin-top:6px">${j[1].need}</p><p style="margin-top:9px"><a onclick="startJourney('${j[0]}')">Begin — free tool →</a></p></div>`).join('')}</div></div></section>
-<section class="sand"><div class="wrap"><div class="split"><div><p class="eyebrow">KNOWLEDGE & CULTURE</p><h2>An editorial house, not a blog</h2><p style="margin-top:8px">STEPIFIC Reads · Through Human Eyes · Ideas Worth Living · STEPIFIC Book Circle — books, photography and philosophy, curated as seriously as our products.</p><p style="margin-top:12px"><a class="btn ghost" onclick="go('knowledge')">Enter Knowledge & Culture</a></p></div><div style="height:260px"><img class="ph" src="img/reading.jpg" alt="Reading — photo by cottonbro studio, Pexels"></div></div></div></section>
-<section><div class="wrap"><p class="eyebrow">OUR PHILOSOPHY</p><h2>The Whole Human</h2><p class="lead">Reason. Will. Heart. AI strengthens the first two — the third remains ours. <a onclick="go('philosophy')">Read the philosophy →</a></p>
-<h2 style="margin-top:34px">Eight values, one name</h2><div class="grid g4" style="margin-top:12px">${CFG.values.map(v=>`<div class="card"><p style="font-size:24px;color:var(--steppe);font-weight:700">${v[0]} <span style="font-size:15px;color:var(--ink)">${v[1]}</span></p></div>`).join('')}</div><p style="margin-top:10px"><a onclick="go('values')">The Values Framework →</a></p></div></section>
-<section class="sand"><div class="wrap"><p class="eyebrow">PRODUCTS & SOLUTIONS</p><h2>Useful from the first step</h2><div class="grid g4" style="margin-top:14px">${[['Free Tools','Seven instruments, immediate results, honest limits.','routes'],['Assessments & Sprints','Guided, expert-led, outcome-measured.','sol-ind'],['Business Systems','Audits, architecture, websites, CRM, AI workforce.','sol-biz'],['Programmes','Cohorts, labs and licensed education.','education']].map(x=>`<div class="card"><h3>${x[0]}</h3><p class="small mut" style="margin-top:6px">${x[1]}</p><p style="margin-top:8px"><a onclick="${x[2]==='routes'?"document.getElementById('routes').scrollIntoView()":`go('${x[2]}')`}">Explore →</a></p></div>`).join('')}</div></div></section>
-<section><div class="wrap"><p class="eyebrow">HUMAN STORIES</p><h2>People, mid-turn</h2><div class="grid g3" style="margin-top:12px">${[['From payroll to portfolio','Income, rebuilt in five streams.'],['The café that automated kindly','An owner\u2019s honest architecture.'],['Two passports, one compass','Designing a two-country life.']].map(x=>`<div class="card"><h3>${x[0]}</h3><p class="small mut" style="margin-top:6px">${x[1]}</p></div>`).join('')}</div><p style="margin-top:10px"><a onclick="go('stories')">All stories →</a></p></div></section>
-<section class="pacific"><div class="wrap"><div class="split"><div><p class="eyebrow" style="color:#e7cf9f">GLOBAL BRIDGES</p><h2>From the Great Steppe to the Pacific Ocean</h2><p style="color:#cfdcd9;margin-top:8px">Missions, institutions and people who carry both worlds. The second meaning of our name — revealed gradually, never reduced to a slogan.</p><p style="margin-top:12px"><a class="btn gold" onclick="go('bridges')">Cross a bridge</a></p></div><div style="height:260px"><img class="ph" src="img/steppe.jpg" alt="The steppe — photo by Mengliu Di, Pexels"></div></div></div></section>
-<section><div class="wrap"><p class="eyebrow">EVENTS & COMMUNITY</p><h2>Rooms worth entering</h2><div class="grid g3" style="margin-top:12px">${[['Human Potential Breakfast','Monthly ritual · San Diego'],['AI in Real Life — Lab','Hands-on · San Diego'],['Global Opportunity Night','Online + Almaty']].map(x=>`<div class="card"><h3>${x[0]}</h3><p class="small mut" style="margin-top:5px">${x[1]}</p></div>`).join('')}</div><p style="margin-top:10px"><a onclick="go('events')">Full calendar →</a> · <a onclick="go('summit')">The Summit →</a></p>
-<p class="eyebrow" style="margin-top:30px">RESEARCH & INSIGHTS</p><h2>Evidence before opinion</h2><p class="lead">The Human Future Report, post-labour scenarios, validation data — published with sources. <a onclick="go('research')">Read →</a></p>
-<p class="eyebrow" style="margin-top:30px">THE HUMAN FUTURE CONVERSATIONS</p><h2>One question, many lives</h2><p class="lead">"When machines can do more, what can humans become?" <a onclick="go('conversations')">Listen →</a></p></div></section>
-<section class="sand"><div class="wrap"><p class="eyebrow">PARTNERSHIP</p><h2>Build a city, a programme, a bridge</h2><div class="grid g3" style="margin-top:12px">${[['City Partners','Own a chapter.'],['Expert & Institutional','Deliver and license.'],['Sponsors','Visibility with meaning.']].map(x=>`<div class="card"><h3>${x[0]}</h3><p class="small mut" style="margin-top:5px">${x[1]}</p><p style="margin-top:8px"><a onclick="go('partnerships')">Partner with us →</a></p></div>`).join('')}</div></div></section>
-<section class="depth" style="text-align:center"><div class="wrap"><h2>Join STEPIFIC</h2><div class="gline" style="max-width:280px;margin:14px auto"></div><p style="color:#cfc9ba;max-width:520px;margin:0 auto 18px">One profile. Every route. Begin free — stay because it works.</p><a class="btn gold" onclick="go('my')">Create my profile — framework preview</a></div></section>`}
-/* ================= RENDER ================= */
-function render(){renderNav();$('app').innerHTML=PAGE==='home'?homeHTML():PAGE==='journey'?journeyHTML():(P[PAGE]?P[PAGE]():'<div class="wrap"><section><h2>Page in preparation</h2></section></div>')}
+function homeHTML(){
+ const strip=[["For Individuals","Discover and grow your potential","sol-ind","person"],["For Businesses","Build resilient and future-ready companies","sol-bus","bldg"],["For Education","New models, skills and opportunities","edu","cap"],["For Communities","People, ideas and global connections","community","nodes"],["Global Bridges","Partnerships, projects and real impact","bridges","globe"]];
+ const kc=[["books.jpg","STEPIFIC Reads","Books that expand perspective","culture-reads"],["steppe.jpg","Through Human Eyes","Photography. Places. People.","culture-eyes"],["people.jpg","Ideas Worth Living","Insights for a more human future","culture-ideas"],["arch.jpg","The Book Circle","A global community of readers and thinkers","culture-circle"]];
+ return `
+ <section class="heroR"><img class="bg" src="img/hero.jpg" alt="Woman gazing at the sea at sunset — photo by MEUM MARE, Pexels"><div class="shade"></div>
+ <div class="wrap in"><h1>Human Potential<br>for a Changing World</h1>
+ <div class="track">PEOPLE&nbsp;&nbsp;·&nbsp;&nbsp;KNOWLEDGE&nbsp;&nbsp;·&nbsp;&nbsp;TECHNOLOGY&nbsp;&nbsp;·&nbsp;&nbsp;OPPORTUNITIES</div>
+ <div class="gdash"></div>
+ <p style="max-width:440px;font-size:16.5px;line-height:1.6">A global ecosystem that helps people, businesses and communities grow, adapt and create new possibilities.</p>
+ <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap"><a class="btnT" onclick="go('solutions')">Explore Solutions&nbsp;&nbsp;→</a><a class="btnO" onclick="go('philosophy')">Our Philosophy</a></div></div></section>
+ <section class="strip"><div class="wrap"><div class="cols">${strip.map(s=>`<div class="col" onclick="go('${s[2]}')">${ICONS[s[3]]}<div><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('')}</div></div></section>
+ <section class="kc"><div class="panel"><div class="logo"><span class="word" style="color:#fff">STEPIFIC</span></div>
+ <h2 style="font-size:42px;line-height:1.12;margin-top:22px">Knowledge<br>&amp; Culture</h2>
+ <p style="font-weight:700;font-size:16.5px;margin-top:16px">Books. Ideas. People. Places.</p>
+ <p style="margin-top:12px;line-height:1.65;color:#cfdcd8;font-size:15px">An editorial space for curious minds — where literature, photography and real-life insights inspire new perspectives and meaningful action.</p>
+ <a class="btnO" style="margin-top:24px" onclick="go('culture')">Explore the Editorial&nbsp;&nbsp;→</a></div>
+ <div class="cards">${kc.map(k=>`<div class="kcard" style="cursor:pointer" onclick="go('${k[3]}')"><img src="img/${k[0]}" alt="${k[1]}"><h4>${k[1]}</h4><p>${k[2]}</p></div>`).join('')}</div></section>
+ <section class="wrap sec ed"><div class="eyebrow">BEGIN WITH YOUR QUESTION</div><h2>Eight routes. One profile.</h2><p class="sub">Start free — every route begins with a short tool and an honest first result.</p>
+ <div class="edlist" style="margin-top:24px">${Object.entries(JT).map(j=>`<div class="editem"><h3 style="cursor:pointer" onclick="startJourney('${j[0]}')">${j[1].t} →</h3><p>${j[1].need}</p></div>`).join('')}</div></section>
+ <section style="background:var(--sand)"><div class="wrap sec ed"><div class="eyebrow">THE WHOLE HUMAN</div><h2>Rooted in humanity. Powered by intelligence. Free to evolve.</h2>
+ <p class="sub" style="max-width:760px">STEPIFIC stands on The Whole Human — reason, will and heart together. AI strengthens what machines do best so people can grow what only humans can be. <a onclick="go('philosophy')" style="cursor:pointer;text-decoration:underline">Our philosophy →</a></p>
+ <div style="margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px">${CFG.values.map(v=>`<div><div style="font-size:26px;font-weight:700;color:var(--soul)">${v[0]}</div><b>${v[1]}</b></div>`).join('')}</div></div></section>
+ <section class="band"><img src="img/steppe.jpg" alt="Steppe at golden hour"><div class="in wrap"><div class="eyebrow" style="color:var(--steppe)">STEPPE &amp; PACIFIC</div><h2>Human Potential Summit</h2><p style="max-width:560px">Different landscapes. One spirit. Endless possibilities. An international summit — 2,000 participants — where the human future is designed together.</p><a class="btnO" style="margin-top:18px" onclick="go('summit')">The Summit&nbsp;&nbsp;→</a></div></section>
+ <section class="wrap sec ed"><div class="eyebrow">MY STEPIFIC</div><h2>One person. One profile. Every role.</h2><p class="sub">My Life · My Business · My Network — with a Human Potential Passport and a Personal AI Navigator. Roles expand; the profile never duplicates.</p><a class="btnT" style="margin-top:18px" onclick="go('my')">Enter My STEPIFIC&nbsp;&nbsp;→</a></section>`}
+function render(){document.querySelector('header.site').classList.toggle('over',PAGE==='home');renderNav();$('app').innerHTML=PAGE==='home'?homeHTML():PAGE==='journey'?journeyHTML():(P[PAGE]?P[PAGE]():'<div class="wrap"><section><h2>Page in preparation</h2></section></div>')}
 render();
 </script>
 </body></html>
