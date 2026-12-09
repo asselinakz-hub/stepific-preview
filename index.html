@@ -142,11 +142,28 @@ footer .facc summary::-webkit-details-marker{display:none}
  footer .facc{border-top:1px solid #2a3a3e;padding:10px 0}
  footer .facc summary{color:var(--steppe);letter-spacing:.14em;font-size:12.5px;font-weight:700}
 }
+
+/* ===== V2.1: margins, wordmark, mobile nav, headings ===== */
+.hbar,.phero .in,.heroR .in,.band .in{padding-left:22px!important;padding-right:22px!important}
+.logo .word{border-bottom:2px solid var(--steppe);padding-bottom:5px}
+.tag2{border-top:none;margin-top:5px}
+#menuBtn{border:none;background:transparent;color:inherit;padding:6px;margin-left:auto;cursor:pointer}
+header.site.over #menuBtn{color:#fff}
+.heroR img.bg{object-position:50% 26%}
+.home-atlas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.home-atlas .acard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+@media(max-width:900px){
+ nav.main{display:none!important}
+ h1{font-size:32px}.heroR h1{font-size:35px;line-height:1.12}
+ h2{font-size:26px}
+ .home-atlas{grid-template-columns:1fr 1fr;gap:14px}
+ .assist .L img{height:150px}
+}
 </style></head>
 <body>
 <header class="site"><div class="wrap hbar">
  <a class="logo" onclick="go('home')"><span class="word">STEPIFIC</span><br><span class="tag2">ONE STEP. ENDLESS HORIZONS.</span></a>
- <button id="menuBtn" onclick="document.querySelector('nav.main').classList.toggle('open')">☰ Menu</button>
+ <button id="menuBtn" aria-label="Menu" onclick="document.getElementById('sitemapOverlay').classList.add('open')"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <nav class="main" id="mainNav"></nav>
 </div></header>
 <div id="sitemapOverlay"></div>
@@ -246,7 +263,7 @@ P['assistant']=()=>pageShell('Personal Opportunity Assistant','Your potential is
 `<section><div class="split"><div><p class="lead">Upload your résumé — or simply tell us about yourself. The Assistant maps your knowledge, skills, experience, interests and values to the opportunities a changing economy is opening.</p>
 <p style="margin-top:12px">Your first map is free and needs no registration. Saving it to your Human Potential Passport is voluntary — your story stays yours.</p>
 <div class="card" style="margin-top:18px"><h3>Start your exploration</h3>
-<p class="small mut" style="margin:8px 0">Demonstration: files are never uploaded or stored — this staging build reads only the file name.</p>
+<p class="small mut" style="margin:8px 0">Module PP-001 · Methodology in development (STEPIFIC Master Library) · Demonstration: files are never uploaded or stored — this staging build reads only the file name.</p>
 <label class="btn" style="cursor:pointer">Upload résumé (PDF/DOC)<input type="file" accept=".pdf,.doc,.docx" style="display:none" onchange="var f=this.files[0];document.getElementById('cvName').textContent=f?('Received (demo): '+f.name):''"></label>
 <p id="cvName" class="small" style="margin-top:8px"></p>
 <textarea id="cvText" rows="4" style="width:100%;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:8px" placeholder="…or tell us about yourself: what you know, what you have done, what you love, what you want next."></textarea>
@@ -268,7 +285,7 @@ function atlasPage(k){const a=ATLAS[k];return pageShell(a[0],'Part of the STEPIF
 `<section><div style="height:300px;margin-bottom:20px"><img class="ph" src="img/${a[1]}" alt="${a[0]}"></div>
 <p class="lead">${a[2]}</p>
 <div style="margin-top:14px">${a[3].split(';').map(r=>{const p=r.split('|');return `<div class="editem"><h3>${p[0]}</h3><p>${p[1]}</p><p class="small" style="color:var(--steppe);font-weight:600">${p[2]}</p></div>`}).join('')}</div>
-<p class="small mut" style="margin-top:16px">Demonstration entries. The production Atlas will be built on verifiable international sources — O*NET, ESCO, ILO, OECD and peer-reviewed labour research — with every figure sourced and dated.</p>
+<p class="small mut" style="margin-top:16px">Module MET-003 · Methodology in development (STEPIFIC Master Library) · Demonstration entries. The production Atlas will be built on verifiable international sources — O*NET, ESCO, ILO, OECD and peer-reviewed labour research — with every figure sourced and dated.</p>
 <p style="margin-top:14px"><a class="btn" onclick="go('assistant')">Match this to my potential →</a> <a class="btn light" style="border:1px solid var(--line)" onclick="go('atlas')">All atlases</a></p></section>`)}
 Object.keys(ATLAS).forEach(k=>P[k]=()=>atlasPage(k));
 P['atlas']=()=>pageShell('Global Atlas of Human Opportunities','A research and product direction of STEPIFIC.','GLOBAL ATLAS',
@@ -341,38 +358,43 @@ function journeyHTML(){const j=JT[J.k],steps=['Your need','Free tool','Your resu
  return phero('Continue your route','One profile — every route stays open.','MY STEPIFIC')+`<div class="wrap"><section class="tight">${bar}<p class="lead">Your result, products and next steps live in My STEPIFIC — and every other route remains one click away.</p><div class="grid g4" style="margin-top:14px">${Object.entries(JT).filter(x=>x[0]!==J.k).map(x=>`<div class="card"><h3 style="font-size:16px">${x[1].t}</h3><p style="margin-top:6px"><a onclick="startJourney('${x[0]}')">Start →</a></p></div>`).join('')}</div><p style="margin-top:16px"><a class="btn gold" onclick="go('my')">Enter My STEPIFIC</a></p></section></div>`}
 /* ================= HOME ================= */
 function homeHTML(){
- const strip=[["For Individuals","Discover and grow your potential","sol-ind","person"],["For Businesses","Build resilient and future-ready companies","sol-bus","bldg"],["For Education","New models, skills and opportunities","education","cap"],["For Communities","People, ideas and global connections","community","nodes"],["Global Bridges","Partnerships, projects and real impact","bridges","globe"]];
- const kc=[["books.jpg","STEPIFIC Reads","Books that expand perspective","reads"],["steppe.jpg","Through Human Eyes","Photography. Places. People.","eyes"],["people.jpg","Ideas Worth Living","Insights for a more human future","ideas"],["arch.jpg","The Book Circle","A global community of readers and thinkers","bookcircle"]];
+ const strip=[["For Individuals","Discover and grow your potential","sol-ind","person"],["For Businesses","Build resilient and future-ready companies","sol-biz","bldg"],["For Education","New models, skills and opportunities","education","cap"],["For Communities","People, ideas and global connections","community","nodes"],["Global Bridges","Partnerships, projects and real impact","bridges","globe"]];
+ const kc=[["books.jpg","STEPIFIC Reads","Books that expand perspective","reads"],["ocean.jpg","Through Human Eyes","Photography. Places. People.","eyes"],["people.jpg","Ideas Worth Living","Insights for a more human future","ideas"],["bookdisc.jpg","The Book Circle","A global community of readers and thinkers","bookcircle"]];
  return `
- <section class="heroR"><img class="bg" src="img/hero.jpg" alt="Woman gazing at the sea at sunset — photo by MEUM MARE, Pexels"><div class="shade"></div>
+ <section class="heroR"><img class="bg" src="img/hero-sea.jpg" alt="Woman looking towards the light over the Pacific — photo by jasmin chew, Pexels"><div class="shade"></div>
  <div class="wrap in"><h1>Human Potential<br>for a Changing World</h1>
  <div class="track">PEOPLE · KNOWLEDGE · TECHNOLOGY · OPPORTUNITIES</div>
  <div class="gdash"></div>
  <p style="max-width:440px;font-size:16.5px;line-height:1.6">A global ecosystem that helps people, businesses and communities grow, adapt and create new possibilities.</p>
  <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap"><a class="btnT" onclick="go('solutions')">Explore Solutions&nbsp;&nbsp;→</a><a class="btnO" onclick="go('philosophy')">Our Philosophy</a></div></div></section>
  <section class="strip"><div class="wrap"><div class="cols">${strip.map(s=>`<div class="col" onclick="go('${s[2]}')">${ICONS[s[3]]}<div><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('')}</div></div></section>
- <section class="kc"><div class="panel"><div class="logo"><span class="word" style="color:#fff">STEPIFIC</span></div>
- <h2 style="font-size:42px;line-height:1.12;margin-top:22px">Knowledge<br>&amp; Culture</h2>
- <p style="font-weight:700;font-size:16.5px;margin-top:16px">Books. Ideas. People. Places.</p>
- <p style="margin-top:12px;line-height:1.65;color:#cfdcd8;font-size:15px">An editorial space for curious minds — where literature, photography and real-life insights inspire new perspectives and meaningful action.</p>
- <a class="btnO" style="margin-top:24px" onclick="go('knowledge')">Explore the Editorial&nbsp;&nbsp;→</a></div>
- <div class="cards">${kc.map(k=>`<div class="kcard" style="cursor:pointer" onclick="go('${k[3]}')"><img src="img/${k[0]}" alt="${k[1]}"><h4>${k[1]}</h4><p>${k[2]}</p></div>`).join('')}</div></section>
- <section class="wrap sec" style="padding-top:8px"><div class="assist"><div class="L"><div class="eyebrow" style="color:var(--steppe)">STEPIFIC — INTELLIGENCE</div>
- <h2 style="font-size:34px;line-height:1.15">Your potential is greater<br>than your job title.</h2>
+ <section class="wrap sec" style="padding-bottom:10px"><div class="assist"><div class="L"><div class="eyebrow" style="color:var(--steppe)">STEPIFIC — INTELLIGENCE</div>
+ <h2 style="font-size:32px;line-height:1.15">Your potential is greater<br>than your job title.</h2>
  <p style="margin-top:14px;line-height:1.65;color:#cfdcd8">Discover what your knowledge, skills and experience could become in a changing world. The Personal Opportunity Assistant reads your story — and maps it to real economic opportunities.</p>
- <p class="small" style="margin-top:12px;color:#9fb8b1">First value free · No registration required · Saving your results is always your choice</p></div>
+ <p class="small" style="margin-top:12px;color:#9fb8b1">First value free · No registration required · Saving your results is always your choice</p>
+ <img src="img/assist-home.jpg" alt="Writing her story in a planner — photo by kaboompics, Pexels" style="width:100%;height:170px;object-fit:cover;margin-top:22px;display:block"></div>
  <div class="R"><h3 style="font-size:22px">Discover your next horizon</h3><p class="mut" style="margin-top:8px;font-size:14.5px">Explore new possibilities based on who you are and what you already know.</p>
  <a class="lnk" onclick="startJourney('discover')">→&nbsp; Discover my strengths</a>
  <a class="lnk" onclick="go('atlas-prof')">→&nbsp; Explore new career opportunities</a>
  <a class="lnk" onclick="startJourney('income')">→&nbsp; Create additional income</a>
  <a class="lnk" onclick="startJourney('business')">→&nbsp; Turn my experience into a business</a>
  <a class="btnT" style="display:block;text-align:center;margin-top:14px" onclick="go('assistant')">Start my free exploration&nbsp;&nbsp;→</a></div></div></section>
- <section class="wrap sec ed"><div class="eyebrow">BEGIN WITH YOUR QUESTION</div><h2>Eight routes. One profile.</h2><p class="sub">Start free — every route begins with a short tool and an honest first result.</p>
+ <section class="wrap sec ed" style="padding-top:34px"><div class="eyebrow">GLOBAL ATLAS OF HUMAN OPPORTUNITIES</div><h2>Six atlases. One changing world.</h2><p class="sub">A research direction charting how professions, skills, tasks, income, business and contribution are being redrawn — connected to your personal route.</p>
+ <div class="home-atlas" style="margin-top:22px">${Object.entries(ATLAS).map(a=>`<div class="acard" style="cursor:pointer" onclick="go('${a[0]}')"><img src="img/${a[1][1]}" alt="${a[1][0]}"><h3 style="margin-top:9px;font-size:16.5px">${a[1][0]}</h3></div>`).join('')}</div>
+ <p style="margin-top:16px"><a onclick="go('atlas')" style="cursor:pointer;font-weight:600;color:var(--pac)">Open the Global Atlas →</a></p></section>
+ <section class="wrap sec ed" style="padding-top:6px"><div class="eyebrow">BEGIN WITH YOUR QUESTION</div><h2>Eight routes. One profile.</h2><p class="sub">Start free — every route begins with a short tool and an honest first result.</p>
  <div class="edlist" style="margin-top:24px">${Object.entries(JT).map(j=>`<div class="editem"><h3 style="cursor:pointer" onclick="startJourney('${j[0]}')">${j[1].t} →</h3><p>${j[1].need}</p></div>`).join('')}</div></section>
+ <section class="kc"><div class="panel"><div class="logo"><span class="word" style="color:#fff">STEPIFIC</span></div>
+ <h2 style="font-size:40px;line-height:1.12;margin-top:22px">Knowledge<br>&amp; Culture</h2>
+ <p style="font-weight:700;font-size:16.5px;margin-top:16px">Books. Ideas. People. Places.</p>
+ <p style="margin-top:12px;line-height:1.65;color:#cfdcd8;font-size:15px">An editorial space for curious minds — where literature, photography and real-life insights inspire new perspectives and meaningful action.</p>
+ <a class="btnO" style="margin-top:24px" onclick="go('knowledge')">Explore the Editorial&nbsp;&nbsp;→</a></div>
+ <div class="cards">${kc.map(k=>`<div class="kcard" style="cursor:pointer" onclick="go('${k[3]}')"><img src="img/${k[0]}" alt="${k[1]}"><h4>${k[1]}</h4><p>${k[2]}</p></div>`).join('')}</div></section>
  <section style="background:var(--sand)"><div class="wrap sec ed"><div class="eyebrow">THE WHOLE HUMAN</div><h2>Rooted in humanity. Powered by intelligence. Free to evolve.</h2>
  <p class="sub" style="max-width:760px">STEPIFIC stands on The Whole Human — reason, will and heart together. AI strengthens what machines do best so people can grow what only humans can be. <a onclick="go('philosophy')" style="cursor:pointer;text-decoration:underline">Our philosophy →</a></p>
  <div style="margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px">${CFG.values.map(v=>`<div><div style="font-size:26px;font-weight:700;color:var(--soul)">${v[0]}</div><b>${v[1]}</b></div>`).join('')}</div></div></section>
- <section class="band"><img src="img/steppe.jpg" alt="Steppe at golden hour"><div class="in wrap"><div class="eyebrow" style="color:var(--steppe)">STEPPE &amp; PACIFIC</div><h2>Human Potential Summit</h2><p style="max-width:560px">Different landscapes. One spirit. Endless possibilities. Our future goal: an international summit of 2,000 participants, where the human future is designed together. A goal, not yet a scheduled event.</p><a class="btnO" style="margin-top:18px" onclick="go('summit')">The Summit&nbsp;&nbsp;→</a></div></section>
+ <section class="band"><img src="img/steppe.jpg" alt="Steppe at golden hour — photo by Mengliu Di, Pexels"><div class="in wrap"><div class="eyebrow" style="color:var(--steppe)">GLOBAL BRIDGES</div><h2>From the Steppe to the Pacific</h2><p style="max-width:560px">Two-way exchange between Kazakhstan, Central Asia and the world — missions, partnerships and projects that carry people and ideas across borders.</p><a class="btnO" style="margin-top:18px" onclick="go('bridges')">Global Bridges&nbsp;&nbsp;→</a></div></section>
+ <section class="band"><img src="img/summit.jpg" alt="An international conference audience — illustrative of the future Summit vision. Photo by Luis Quintero, Pexels"><div class="in wrap"><div class="eyebrow" style="color:var(--steppe)">STEPPE &amp; PACIFIC</div><h2>Human Potential Summit</h2><p style="max-width:560px">Our future goal: an international summit of 2,000 participants, where the human future is designed together. A goal we are growing toward — not a scheduled event. The photograph illustrates the vision.</p><a class="btnO" style="margin-top:18px" onclick="go('summit')">The Summit&nbsp;&nbsp;→</a></div></section>
  <section class="wrap sec ed"><div class="eyebrow">MY STEPIFIC</div><h2>One person. One profile. Every role.</h2><p class="sub">My Life · My Business · My Network — with a Human Potential Passport and a Personal AI Navigator. Roles expand; the profile never duplicates.</p><a class="btnT" style="margin-top:18px" onclick="go('my')">Enter My STEPIFIC&nbsp;&nbsp;→</a></section>`}
 function render(){document.querySelector('header.site').classList.toggle('over',PAGE==='home');renderNav();$('app').innerHTML=PAGE==='home'?homeHTML():PAGE==='journey'?journeyHTML():(P[PAGE]?P[PAGE]():'<div class="wrap"><section><h2>Page in preparation</h2></section></div>')}
 render();
